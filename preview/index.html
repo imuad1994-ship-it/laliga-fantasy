@@ -114,14 +114,14 @@ function setLanguage(lang){
   set(".heading .tag",["اختر القسم","Choose a section"]);
   set(".matchtop .status",["● قادمة","● Upcoming"]);
   set(".matchtop span:last-child",["مباراة تجريبية · الجولة القادمة","Demo fixture · Next matchday"]);
-  set(".team", [["ريال مدريد","Real Madrid"],["برشلونة","Barcelona"]]);
+  document.querySelectorAll(".team").forEach((el,i)=>{const node=el.lastChild;if(node&&node.nodeType===Node.TEXT_NODE)node.nodeValue=ar?(i===0?"ريال مدريد":"برشلونة"):(i===0?"Real Madrid":"Barcelona")});
   set(".foot",["موعد افتراضي للمعاينة — لم يتم ربط الجدول الرسمي بعد","Demo kickoff — official fixtures are not connected yet"]);
-  set(".quick button",[["⚽المباريات","⚽ Matches"],["🏆الفانتازي","🏆 Fantasy"],["📰الأخبار","📰 News"],["👤حسابي","👤 Account"]]);
+  document.querySelectorAll(".quick button").forEach((el,i)=>{const labels=ar?["المباريات","الفانتازي","الأخبار","حسابي"]:["Matches","Fantasy","News","Account"];const icons=["⚽","🏆","📰","👤"];el.innerHTML="<i>"+icons[i]+"</i>"+labels[i]});
   set(".tablehead span",[["#","#"],["النادي","Club"],["لعب","Played"],["فارق","GD"],["نقاط","Pts"]]);
   set(".clubrow strong",[["ريال مدريد","Real Madrid"],["برشلونة","Barcelona"],["أتلتيكو مدريد","Atlético Madrid"],["أتلتيك بلباو","Athletic Club"]]);
   set(".sample",["ترتيب شكلي للتصميم فقط — سيظهر الترتيب الرسمي بعد ربط مصدر البيانات.","Illustrative standings only — the official table will appear once a data source is connected."]);
   set(".newstext b",[["هنا ستظهر أخبار الليغا والانتقالات وآخر المستجدات","LaLiga news, transfers and latest updates will appear here"],["تحليلات وإحصائيات الأندية واللاعبين","Club and player analysis and statistics"]]);
-  set(".newstext span",[["قسم تجريبي · بانتظار ربط مصدر الأخبار","Demo section · awaiting a news source"],["قسم تجريبي · سيُضاف later","Demo section · planned for later"]]);
+  set(".newstext span",[["قسم تجريبي · بانتظار ربط مصدر الأخبار","Demo section · awaiting a news source"],["قسم تجريبي · سيُضاف later","Demo section · planned for a later phase"]]);
   const pageData=[
     ["matches","المباريات","Matches","جدول المباريات والنتائج المباشرة وترتيب الدوري。\n\nهذا القسم قيد التجهيز — البيانات الحقيقية ستُربط لاحقاً.","Fixtures, live scores and league standings.\n\nThis section is being prepared — official data will be connected later."],
     ["fantasy","الفانتازي","Fantasy","أنشئ تشكيلتك، اختر القائد، تابع النقاط ونافس في الترتيب.\n\nهذا القسم قيد التجهيز.","Build your squad, choose your captain, track points and compete in the rankings.\n\nThis section is being prepared."],
