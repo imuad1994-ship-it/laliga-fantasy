@@ -23,7 +23,7 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0b1220ed;backdr
 </head>
 <body>
 <main>
-<header><div><div class="kicker">منصة كرة القدم الإسبانية</div><div class="brand">ARENA ⚽</div></div><div class="pill">موسم 2026 / 2027</div></header>
+<header><div><div class="kicker">منصة كرة القدم الإسبانية</div><div class="brand">ARENA ⚽</div></div><div><button class="pill" onclick="setLanguage(&quot;ar&quot;)">العربية</button> <button class="pill" onclick="setLanguage(&quot;en&quot;)">English</button> <div class="pill">موسم 2026 / 2027</div></div></header>
 <section class="page active" id="home">
 <div class="hero"><div class="eyebrow">LaLiga Fantasy ARENA</div><h1>Welcome to<br><em>LaLiga</em> World</h1><p>كوّن فريقك، تابع المباريات، اجمع النقاط ونافس أصدقاءك في ساحة الفانتازي.</p><button class="cta" onclick="showPage('fantasy')">👕 العب الفانتازي　←</button><div class="note">معاينة أولية • المعلومات والأرقام المعروضة تجريبية</div></div>
 <div class="stats"><div class="stat"><b>20</b><span>نادياً في الدوري</span></div><div class="stat"><b>38</b><span>جولة في الموسم</span></div><div class="stat"><b>90′</b><span>كل لحظة تهم</span></div></div>
@@ -43,6 +43,7 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0b1220ed;backdr
 </main>
 <nav><button class="active" data-page="home">الرئيسية</button><button data-page="matches">المباريات</button><button data-page="fantasy">الفانتازي</button><button data-page="news">الأخبار</button><button data-page="account">حسابي</button></nav>
 <script>
+function setLanguage(lang){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";const map=lang==="en"?{"منصة كرة القدم الإسبانية":"Spanish football platform","موسم 2026 / 2027":"Season 2026 / 2027","مرحباً بك في ARENA":"Welcome to ARENA","كل الليغا،":"All LaLiga,","في مكان واحد.":"in one place.","تابع المباريات والنتائج، اكتشف أخبار الأندية، ونافس أصدقاءك في الفانتازي.":"Follow matches and results, discover club news, and compete with friends in Fantasy.","اكتشف الفانتازي ←":"Play Fantasy →","مركز المباريات":"Match Center","كل المباريات ←":"All matches →","استكشف المنصة":"Explore the platform","اختر القسم":"Choose a section","ترتيب الدوري":"League standings","آخر الأخبار":"Latest News","المباريات":"Matches","الفانتازي":"Fantasy","الأخبار":"News","حسابي":"Account"}:{};document.querySelectorAll("body *").forEach(e=>{if(e.children.length===0&&map[e.textContent])e.textContent=map[e.textContent]});document.querySelectorAll("nav button").forEach((b,i)=>{b.textContent=lang==="en"?["Home","Matches","Fantasy","News","Account"][i]:["الرئيسية","المباريات","الفانتازي","الأخبار","حسابي"][i]})}
 let pageHistory=["home"];function showPage(id){if(pageHistory[pageHistory.length-1]!==id)pageHistory.push(id);renderPage(id)}function goBack(){if(pageHistory.length>1)pageHistory.pop();renderPage(pageHistory[pageHistory.length-1]||'home')}function renderPage(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 </script>
