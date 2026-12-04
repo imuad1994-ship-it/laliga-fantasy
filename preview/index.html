@@ -105,6 +105,35 @@ function setLanguage(lang){
       node.nodeValue=lead+translated+tail;
     }
   }
+
+  const pick=(ar,en)=>lang==="ar"?ar:en;
+  const put=(selector,ar,en)=>{const el=document.querySelector(selector);if(el)el.textContent=pick(ar,en)};
+  const putAll=(selector,values)=>document.querySelectorAll(selector).forEach((el,i)=>{if(values[i])el.textContent=pick(values[i][0],values[i][1])});
+  putAll(".stats .stat span",[["نادياً في الدوري","Clubs in the league"],["جولة في الموسم","Matchweeks per season"],["كل لحظة تهم","Every moment counts"]]);
+  putAll(".heading h2",[["مركز المباريات","Match Center"],["استكشف المنصة","Explore the Arena"],["ترتيب الدوري","League Standings"],["آخر الأخبار","Latest News"]]);
+  putAll(".heading button",[["كل المباريات ←","All Matches →"],["عرض الكل ←","View All →"],["كل الأخبار ←","All News →"]]);
+  put(".matchtop .status","● قادمة","● Upcoming");
+  put(".matchtop span:last-child","مباراة تجريبية · الجولة القادمة","Demo fixture · Next matchday");
+  put(".foot","موعد افتراضي للمعاينة — لم يتم ربط الجدول الرسمي بعد","Demo kickoff — official fixtures are not connected yet");
+  putAll(".quick button",[["المباريات","Matches"],["الفانتازي","Fantasy"],["الأخبار","News"],["حسابي","Account"]]);
+  putAll(".tablehead span",[["#","#"],["النادي","Club"],["لعب","Played"],["فارق","GD"],["نقاط","Pts"]]);
+  putAll(".clubrow strong",[["ريال مدريد","Real Madrid"],["برشلونة","Barcelona"],["أتلتيكو مدريد","Atletico Madrid"],["أتلتيك بلباو","Athletic Club"]]);
+  put(".sample","ترتيب شكلي للتصميم فقط — سيظهر الترتيب الرسمي بعد ربط مصدر البيانات.","Illustrative standings only — official table will appear once a data source is connected.");
+  putAll(".newstext b",[["هنا ستظهر أخبار الليغا والانتقالات وآخر المستجدات","LaLiga news, transfers and latest updates will appear here"],["تحليلات وإحصائيات الأندية واللاعبين","Club and player analysis and statistics"]]);
+  putAll(".newstext span",[["قسم تجريبي · بانتظار ربط مصدر الأخبار","Demo section · awaiting a news source"],["قسم تجريبي · سيُضاف لاحقاً","Demo section · planned for a later phase"]]);
+  putAll("nav button",[["الرئيسية","Home"],["المباريات","Matches"],["الفانتازي","Fantasy"],["الأخبار","News"],["حسابي","Account"]]);
+  const pages=[
+    ["matches","المباريات","Matches","جدول المباريات والنتائج المباشرة وترتيب الدوري.<br><br>هذا القسم قيد التجهيز — البيانات الحقيقية ستُربط لاحقاً.","Fixtures, live scores and league standings.<br><br>This section is being prepared — official data will be connected later."],
+    ["fantasy","الفانتازي","Fantasy","أنشئ تشكيلتك، اختر القائد، تابع النقاط ونافس في الترتيب.<br><br>هذا القسم قيد التجهيز.","Build your squad, choose your captain, track points and compete in the rankings.<br><br>This section is being prepared."],
+    ["news","الأخبار","News","أخبار الليغا، الانتقالات، الإصابات والتقارير.<br><br>هذا القسم قيد التجهيز.","LaLiga news, transfers, injuries and reports.<br><br>This section is being prepared."],
+    ["account","حسابي","Account","إعدادات اللغة والتنبيهات والملف الشخصي.<br><br>التسجيل والدفع سيضافان في المرحلة الأخيرة.","Language settings, notifications and your profile.<br><br>Registration and payments will be added in the final stage."]
+  ];
+  for(const [id,arTitle,enTitle,arBody,enBody] of pages){
+    const section=document.getElementById(id);
+    if(section){const h=section.querySelector("h1");const empty=section.querySelector(".empty");if(h)h.textContent=pick(arTitle,enTitle);if(empty)empty.innerHTML=pick(arBody,enBody);}
+  }
+  document.querySelectorAll(".backbtn").forEach(el=>el.textContent=pick("← رجوع","← Back"));
+  document.querySelectorAll(".backhint").forEach(el=>el.textContent=pick("العودة للصفحة السابقة","Return to previous page"));
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   document.querySelectorAll(".pill[onclick]").forEach(btn=>{
