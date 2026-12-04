@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "LaLiga Fantasy Arena",
+    "slug": "laliga-fantasy-arena",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.laligafantasyarena.app"
+    },
+    "android": {
+      "package": "com.laligafantasyarena.app"
+    }
+  }
+}
