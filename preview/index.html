@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaLiga Fantasy Arena — معاينة</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--muted:#91a0b8;--red:#ef4444;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#172b4d 0,transparent 35%),var(--bg);color:#f7f9fc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:520px;margin:auto;min-height:100vh;padding:22px 18px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 24px}.kicker{font-size:12px;color:var(--muted)}.brand{font-size:27px;font-weight:900;letter-spacing:1px;margin-top:3px}.pill{font-size:11px;color:#cbd5e1;background:#1b2940;border:1px solid #30415e;padding:8px 11px;border-radius:20px}
+.hero{border:1px solid #2b4163;border-radius:24px;padding:24px;background:linear-gradient(135deg,#162d50,#101a2d 70%);box-shadow:0 18px 55px #0005}.eyebrow{font-size:12px;color:#9fb5d7}.hero h1{font-size:34px;line-height:1.35;margin:12px 0}.hero p{color:#bdc9db;line-height:1.8;font-size:14px}.cta{display:inline-block;background:#e83d4f;color:white;padding:12px 18px;border-radius:12px;font-weight:700;margin-top:8px}.note{font-size:10px;color:#93a4bd;margin-top:15px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:26px 3px 12px}.heading h2{font-size:18px;margin:0}.heading span{font-size:11px;color:#7fa9ff}
+.card{background:var(--panel);border:1px solid #24324a;border-radius:18px;padding:16px}.matchtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.status{color:#fbbf24}.teams{display:flex;justify-content:space-around;align-items:center;padding:22px 0 14px}.team{text-align:center;font-weight:700}.crest{width:54px;height:54px;border-radius:17px;background:#233552;display:grid;place-items:center;margin:0 auto 9px;font-size:12px;color:#dce8ff;border:1px solid #3a5275}.vs{text-align:center;color:#8fa0ba;font-size:12px}.time{font-size:17px;color:white;font-weight:800;margin-top:6px}.foot{font-size:10px;color:#8292aa;text-align:center;border-top:1px solid #25344d;padding-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{background:var(--panel);border:1px solid #24324a;border-radius:16px;padding:16px}.ico{font-size:22px}.feature b{display:block;margin:9px 0 5px}.feature small{color:var(--muted);font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220ee;backdrop-filter:blur(12px);border-top:1px solid #24324a;display:flex;justify-content:center;gap:0;padding:10px max(8px,calc((100vw - 520px)/2)) calc(10px + env(safe-area-inset-bottom));}nav button{flex:1;max-width:104px;border:0;background:none;color:#8392a9;font-size:11px;padding:8px 2px;cursor:pointer}nav button.active{color:#fff}nav button.active:after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:#ef4444;margin:7px auto 0}
+.page{display:none}.page.active{display:block}.empty{margin-top:20px;padding:25px;border:1px solid #2a3b58;background:#111a2b;border-radius:18px;color:#b8c5d9;line-height:1.8}.tag{color:#9fb5d7;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="kicker">منصة كرة القدم الإسبانية</div><div class="brand">ARENA ⚽</div></div><div class="pill">موسم 2026 / 2027</div></header>
+<section class="page active" id="home">
+<div class="hero"><div class="eyebrow">مرحباً بك في</div><h1>عالم الليغا،<br>بين يديك.</h1><p>تابع المباريات، اكتشف أخبار الأندية، ونافس أصدقاءك في الفانتازي.</p><span class="cta">اكتشف الفانتازي ←</span><div class="note">واجهة تجريبية أولية • البيانات الحية ستُربط لاحقاً</div></div>
+<div class="heading"><h2>مركز المباريات</h2><span>كل المباريات</span></div>
+<div class="card"><div class="matchtop"><span class="status">● قادمة</span><span>الجولة القادمة</span></div><div class="teams"><div class="team"><div class="crest">RMA</div>ريال مدريد</div><div class="vs">VS<div class="time">20:00</div></div><div class="team"><div class="crest">BAR</div>برشلونة</div></div><div class="foot">موعد تجريبي — سيتم ربط جدول المباريات الرسمي</div></div>
+<div class="heading"><h2>أقسام المنصة</h2><span>استكشف</span></div>
+<div class="grid"><div class="feature"><div class="ico">🏆</div><b>الفانتازي</b><small>كوّن فريقك واجمع النقاط</small></div><div class="feature"><div class="ico">📊</div><b>الإحصائيات</b><small>أرقام اللاعبين والأندية</small></div><div class="feature"><div class="ico">📰</div><b>الأخبار</b><small>آخر أخبار الليغا</small></div><div class="feature"><div class="ico">🔔</div><b>التنبيهات</b><small>لا تفوّت أي لحظة</small></div></div>
+</section>
+<section class="page" id="matches"><div class="tag">LALIGA FANTASY ARENA</div><h1>المباريات</h1><div class="empty">جدول المباريات والنتائج المباشرة وترتيب الدوري.<br><br>هذا القسم قيد التجهيز — البيانات الحقيقية ستُربط لاحقاً.</div></section>
+<section class="page" id="fantasy"><div class="tag">LALIGA FANTASY ARENA</div><h1>الفانتازي</h1><div class="empty">أنشئ تشكيلتك، اختر القائد، تابع النقاط ونافس في الترتيب.<br><br>هذا القسم قيد التجهيز.</div></section>
+<section class="page" id="news"><div class="tag">LALIGA FANTASY ARENA</div><h1>الأخبار</h1><div class="empty">أخبار الليغا، الانتقالات، الإصابات والتقارير.<br><br>هذا القسم قيد التجهيز.</div></section>
+<section class="page" id="account"><div class="tag">LALIGA FANTASY ARENA</div><h1>حسابي</h1><div class="empty">إعدادات اللغة والتنبيهات والملف الشخصي.<br><br>التسجيل والدفع سيضافان في المرحلة الأخيرة.</div></section>
+</main>
+<nav><button class="active" data-page="home">الرئيسية</button><button data-page="matches">المباريات</button><button data-page="fantasy">الفانتازي</button><button data-page="news">الأخبار</button><button data-page="account">حسابي</button></nav>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');window.scrollTo(0,0)}));
+</script>
+</body></html>
