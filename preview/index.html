@@ -43,7 +43,60 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0b1220ed;backdr
 </main>
 <nav><button class="active" data-page="home">الرئيسية</button><button data-page="matches">المباريات</button><button data-page="fantasy">الفانتازي</button><button data-page="news">الأخبار</button><button data-page="account">حسابي</button></nav>
 <script>
-function setLanguage(lang){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";const map=lang==="en"?{"منصة كرة القدم الإسبانية":"Spanish football platform","موسم 2026 / 2027":"Season 2026 / 2027","مرحباً بك في ARENA":"Welcome to ARENA","كل الليغا،":"All LaLiga,","في مكان واحد.":"in one place.","تابع المباريات والنتائج، اكتشف أخبار الأندية، ونافس أصدقاءك في الفانتازي.":"Follow matches and results, discover club news, and compete with friends in Fantasy.","اكتشف الفانتازي ←":"Play Fantasy →","مركز المباريات":"Match Center","كل المباريات ←":"All matches →","استكشف المنصة":"Explore the platform","اختر القسم":"Choose a section","ترتيب الدوري":"League standings","آخر الأخبار":"Latest News","المباريات":"Matches","الفانتازي":"Fantasy","الأخبار":"News","حسابي":"Account"}:{};document.querySelectorAll("body *").forEach(e=>{if(e.children.length===0&&map[e.textContent])e.textContent=map[e.textContent]});document.querySelectorAll("nav button").forEach((b,i)=>{b.textContent=lang==="en"?["Home","Matches","Fantasy","News","Account"][i]:["الرئيسية","المباريات","الفانتازي","الأخبار","حسابي"][i]})}
+const LANG_TEXT = {
+"منصة كرة القدم الإسبانية":"Spanish football platform",
+"موسم 2026 / 2027":"Season 2026 / 2027",
+"مرحباً بك في ARENA":"Welcome to ARENA",
+"كل الليغا،":"All LaLiga,",
+"في مكان واحد.":"in one place.",
+"تابع المباريات والنتائج، اكتشف أخبار الأندية، ونافس أصدقاءك في الفانتازي.":"Follow matches and results, discover club news, and compete with friends in Fantasy.",
+"اكتشف الفانتازي ←":"Play Fantasy →",
+"معاينة أولية • المعلومات والأرقام المعروضة تجريبية":"Preview only • Displayed information and numbers are demo data",
+"مركز المباريات":"Match Center",
+"كل المباريات ←":"All matches →",
+"● قادمة":"● Upcoming",
+"مباراة تجريبية · الجولة القادمة":"Demo fixture · Next matchday",
+"ريال مدريد":"Real Madrid","برشلونة":"Barcelona","VS":"VS",
+"موعد افتراضي للمعاينة — لم يتم ربط الجدول الرسمي بعد":"Demo time — official fixtures are not connected yet",
+"استكشف المنصة":"Explore the platform","اختر القسم":"Choose a section",
+"المباريات":"Matches","الفانتازي":"Fantasy","الأخبار":"News","حسابي":"Account","الرئيسية":"Home",
+"ترتيب الدوري":"League standings","عرض الكل ←":"View all →",
+"لعب":"Played","فارق":"GD","نقاط":"Pts",
+"أتلتيكو مدريد":"Atlético Madrid","أتلتيك بلباو":"Athletic Club",
+"ترتيب شكلي للتصميم فقط — سيظهر الترتيب الرسمي بعد ربط مصدر البيانات.":"Demo standings for design preview only — official standings will appear after connecting a data source.",
+"آخر الأخبار":"Latest News",
+"هنا ستظهر أخبار الليغا والانتقالات وآخر المستجدات":"LaLiga news, transfers and latest updates will appear here",
+"قسم تجريبي · بانتظار ربط مصدر الأخبار":"Demo section · awaiting news source",
+"تحليلات وإحصائيات الأندية واللاعبين":"Club and player analysis and statistics",
+"قسم تجريبي · سيُضاف لاحقاً":"Demo section · planned for a later phase",
+"← رجوع":"← Back","العودة للصفحة السابقة":"Return to previous page",
+"جدول المباريات والنتائج المباشرة وترتيب الدوري.":"Fixtures, live scores and league standings.",
+"هذا القسم قيد التجهيز — البيانات الحقيقية ستُربط لاحقاً.":"This section is being prepared — official data will be connected later.",
+"أنشئ تشكيلتك، اختر القائد، تابع النقاط ونافس في الترتيب.":"Build your squad, choose your captain, track points and compete in the rankings.",
+"هذا القسم قيد التجهيز.":"This section is being prepared.",
+"أخبار الليغا، الانتقالات، الإصابات والتقارير.":"LaLiga news, transfers, injuries and reports.",
+"إعدادات اللغة والتنبيهات والملف الشخصي.":"Language settings, notifications and your profile.",
+"التسجيل والدفع سيضافان في المرحلة الأخيرة.":"Registration and payments will be added in the final stage.",
+"نادياً في الدوري":"Clubs in the league","جولة في الموسم":"Rounds in the season","كل لحظة تهم":"Every moment matters"
+};
+let currentLanguage = "ar";
+function setLanguage(lang){
+  if(lang!=="ar" && lang!=="en") return;
+  if(lang===currentLanguage) return;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+    const original=node.nodeValue;
+    const trimmed=original.trim();
+    if(!trimmed) continue;
+    const translated=lang==="en" ? LANG_TEXT[trimmed] : Object.keys(LANG_TEXT).find(k=>LANG_TEXT[k]===trimmed);
+    if(translated){const lead=original.match(/^\s*/)[0];const tail=original.match(/\s*$/)[0];node.nodeValue=lead+translated+tail;}
+  }
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll(".pill[onclick]").forEach(btn=>{btn.style.opacity=(btn.textContent.trim()===(lang==="ar"?"العربية":"English"))?"1":".6";});
+  currentLanguage=lang;
+}
 let pageHistory=["home"];function showPage(id){if(pageHistory[pageHistory.length-1]!==id)pageHistory.push(id);renderPage(id)}function goBack(){if(pageHistory.length>1)pageHistory.pop();renderPage(pageHistory[pageHistory.length-1]||'home')}function renderPage(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 </script>
