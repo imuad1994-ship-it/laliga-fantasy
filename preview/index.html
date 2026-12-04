@@ -10,7 +10,7 @@
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(165deg,transparent 0 42px,#ffffff05 43px 44px),radial-gradient(ellipse at 50% 38%,#e5f4ff12,transparent 42%)}
 main{max-width:520px;margin:auto;min-height:100vh;padding:20px 17px 105px}
 header{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 18px}.kicker{font-size:12px;color:var(--muted)}.brand{font-size:28px;font-weight:900;letter-spacing:1px;margin-top:3px}.pill{font-size:11px;color:#d3deef;background:#101c30dd;border:1px solid #52617a;padding:9px 12px;border-radius:20px}
-.hero{position:relative;overflow:hidden;min-height:310px;border:1px solid #405573;border-radius:25px;padding:25px 22px;background:linear-gradient(90deg,#07101bd9 0%,#081321ef 54%,#0a1726e8 100%),radial-gradient(ellipse at 18% 75%,#3c7950 0,transparent 34%),linear-gradient(145deg,#1b4569,#101b2d 70%);box-shadow:0 18px 55px #0008}.hero:before{content:"🏆";position:absolute;left:10px;bottom:20px;font-size:116px;filter:drop-shadow(0 8px 14px #000);opacity:.86}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#06101a22,transparent 40%,#02081255)}.hero>*{position:relative;z-index:1}.eyebrow{font-size:12px;color:#c2d3eb}.hero h1{font-size:34px;line-height:1.24;margin:12px 0}.hero h1 em{color:var(--red);font-style:normal}.hero p{color:#d4deeb;line-height:1.75;font-size:14px;max-width:340px}.cta{display:block;width:100%;border:0;background:linear-gradient(90deg,#f32942,#e51f39);color:white;padding:15px 18px;border-radius:14px;font-size:16px;font-weight:900;margin-top:16px;cursor:pointer;box-shadow:0 8px 24px #ed243c55}.note{font-size:10px;color:#9aabc4;margin-top:15px}
+.hero{position:relative;overflow:hidden;min-height:310px;border:1px solid #405573;border-radius:25px;padding:25px 22px;background:linear-gradient(90deg,#07101bd9 0%,#081321ef 54%,#0a1726e8 100%),radial-gradient(ellipse at 18% 75%,#3c7950 0,transparent 34%),linear-gradient(145deg,#1b4569,#101b2d 70%);box-shadow:0 18px 55px #0008}.hero:before{content:"🏆";position:absolute;left:10px;bottom:20px;font-size:116px;filter:drop-shadow(0 8px 14px #000);opacity:.86}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#06101a22,transparent 40%,#02081255)}.hero>*{position:relative;z-index:1}.eyebrow{font-size:12px;color:#c2d3eb}.hero h1{font-size:34px;line-height:1.24;margin:12px 0}.hero h1 em{color:var(--red);font-style:normal}.hero p{color:#d4deeb;line-height:1.75;font-size:14px;max-width:340px}.cta{display:block;width:86%;max-width:390px;border:0;background:linear-gradient(90deg,#f32942,#e51f39);color:white;padding:12px 14px;border-radius:13px;font-size:14px;font-weight:900;margin:14px auto 0;cursor:pointer;box-shadow:0 7px 18px #ed243c44}.note{font-size:10px;color:#9aabc4;margin-top:15px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.stat{background:#101a2a;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}.stat b{display:block;font-size:17px}.stat span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
 .heading{display:flex;justify-content:space-between;align-items:center;margin:25px 3px 12px}.heading h2{font-size:18px;margin:0}.heading button{border:0;background:none;color:#8eb3ff;font-size:11px;cursor:pointer}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px}.matchtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.status{color:#fbbf24}.teams{display:flex;justify-content:space-around;align-items:center;padding:22px 0 15px}.team{text-align:center;font-weight:700;font-size:14px}.crest{width:55px;height:55px;border-radius:18px;background:linear-gradient(145deg,#2a4267,#1b2b45);display:grid;place-items:center;margin:0 auto 9px;font-size:12px;color:#e4edff;border:1px solid #405b82}.vs{text-align:center;color:#91a2bd;font-size:12px}.time{font-size:19px;color:white;font-weight:900;margin-top:6px}.foot{font-size:10px;color:#8292aa;text-align:center;border-top:1px solid #293a55;padding-top:12px}
@@ -43,71 +43,72 @@ nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0b1220ed;backdr
 </main>
 <nav><button class="active" data-page="home">الرئيسية</button><button data-page="matches">المباريات</button><button data-page="fantasy">الفانتازي</button><button data-page="news">الأخبار</button><button data-page="account">حسابي</button></nav>
 <script>
-const LANG_TEXT = {
-"منصة كرة القدم الإسبانية":"Spanish football platform",
-"موسم 2026 / 2027":"Season 2026 / 2027",
-"مرحباً بك في ARENA":"Welcome to ARENA",
-"كل الليغا،":"All LaLiga,",
-"في مكان واحد.":"in one place.",
-"تابع المباريات والنتائج، اكتشف أخبار الأندية، ونافس أصدقاءك في الفانتازي.":"Follow matches and results, discover club news, and compete with friends in Fantasy.",
-"اكتشف الفانتازي ←":"Play Fantasy →",
-"معاينة أولية • المعلومات والأرقام المعروضة تجريبية":"Preview only • Displayed information and numbers are demo data",
-"مركز المباريات":"Match Center",
-"كل المباريات ←":"All matches →",
-"● قادمة":"● Upcoming",
-"مباراة تجريبية · الجولة القادمة":"Demo fixture · Next matchday",
-"ريال مدريد":"Real Madrid","برشلونة":"Barcelona","VS":"VS",
-"موعد افتراضي للمعاينة — لم يتم ربط الجدول الرسمي بعد":"Demo time — official fixtures are not connected yet",
-"استكشف المنصة":"Explore the platform","اختر القسم":"Choose a section",
-"المباريات":"Matches","الفانتازي":"Fantasy","الأخبار":"News","حسابي":"Account","الرئيسية":"Home",
-"ترتيب الدوري":"League standings","عرض الكل ←":"View all →",
-"لعب":"Played","فارق":"GD","نقاط":"Pts",
-"أتلتيكو مدريد":"Atlético Madrid","أتلتيك بلباو":"Athletic Club",
-"ترتيب شكلي للتصميم فقط — سيظهر الترتيب الرسمي بعد ربط مصدر البيانات.":"Demo standings for design preview only — official standings will appear after connecting a data source.",
-"آخر الأخبار":"Latest News",
-"هنا ستظهر أخبار الليغا والانتقالات وآخر المستجدات":"LaLiga news, transfers and latest updates will appear here",
-"قسم تجريبي · بانتظار ربط مصدر الأخبار":"Demo section · awaiting news source",
-"تحليلات وإحصائيات الأندية واللاعبين":"Club and player analysis and statistics",
-"قسم تجريبي · سيُضاف لاحقاً":"Demo section · planned for a later phase",
-"← رجوع":"← Back","العودة للصفحة السابقة":"Return to previous page",
-"جدول المباريات والنتائج المباشرة وترتيب الدوري.":"Fixtures, live scores and league standings.",
-"هذا القسم قيد التجهيز — البيانات الحقيقية ستُربط لاحقاً.":"This section is being prepared — official data will be connected later.",
-"أنشئ تشكيلتك، اختر القائد، تابع النقاط ونافس في الترتيب.":"Build your squad, choose your captain, track points and compete in the rankings.",
-"هذا القسم قيد التجهيز.":"This section is being prepared.",
-"أخبار الليغا، الانتقالات، الإصابات والتقارير.":"LaLiga news, transfers, injuries and reports.",
-"إعدادات اللغة والتنبيهات والملف الشخصي.":"Language settings, notifications and your profile.",
-"التسجيل والدفع سيضافان في المرحلة الأخيرة.":"Registration and payments will be added in the final stage.",
-"نادياً في الدوري":"Clubs in the league","جولة في الموسم":"Rounds in the season","كل لحظة تهم":"Every moment matters",
-"ARENA ⚽":"أرينا ⚽",
-"ARENA":"أرينا",
-"LaLiga Fantasy ARENA":"ليغا فانتازي أرينا",
-"Welcome to":"مرحباً بك في",
-"LaLiga":"الليغا",
-" World":" عالم",
-"كوّن فريقك، تابع المباريات، اجمع النقاط ونافس أصدقاءك في ساحة الفانتازي.":"Build your team, follow matches, collect points and compete with your friends in Fantasy.",
-"👕 العب الفانتازي　←":"👕 Play Fantasy →",
-"معاينة أولية • المعلومات والأرقام المعروضة تجريبية":"Preview only • displayed information and numbers are demo data",
-"نادياً في الدوري":"Clubs in the league",
-"جولة في الموسم":"Rounds in the season",
-"كل لحظة تهم":"Every moment matters"
-};
+const LANG_PAIRS = [
+["منصة كرة القدم الإسبانية","Spanish football platform"],
+["ARENA ⚽","ARENA ⚽"],
+["موسم 2026 / 2027","Season 2026 / 2027"],
+["LaLiga Fantasy ARENA","LaLiga Fantasy ARENA"],
+["Welcome to","مرحباً بك في"],
+["LaLiga","الدوري الإسباني"],
+[" World"," عالم"],
+["كوّن فريقك، تابع المباريات، اجمع النقاط ونافس أصدقاءك في ساحة الفانتازي.","Build your team, follow matches, collect points and compete with your friends in Fantasy."],
+["👕 العب الفانتازي　←","👕 Play Fantasy →"],
+["معاينة أولية • المعلومات والأرقام المعروضة تجريبية","Preview only • displayed information and numbers are demo data"],
+["نادياً في الدوري","Clubs in the league"],
+["جولة في الموسم","Rounds in the season"],
+["كل لحظة تهم","Every moment matters"],
+["مركز المباريات","Match Center"],
+["كل المباريات ←","All matches →"],
+["● قادمة","● Upcoming"],
+["مباراة تجريبية · الجولة القادمة","Demo fixture · Next matchday"],
+["ريال مدريد","Real Madrid"],["برشلونة","Barcelona"],
+["موعد افتراضي للمعاينة — لم يتم ربط الجدول الرسمي بعد","Demo time — official fixtures are not connected yet"],
+["استكشف المنصة","Explore the platform"],["اختر القسم","Choose a section"],
+["المباريات","Matches"],["الفانتازي","Fantasy"],["الأخبار","News"],["حسابي","Account"],["الرئيسية","Home"],
+["ترتيب الدوري","League standings"],["عرض الكل ←","View all →"],
+["لعب","Played"],["فارق","GD"],["نقاط","Pts"],
+["أتلتيكو مدريد","Atlético Madrid"],["أتلتيك بلباو","Athletic Club"],
+["ترتيب شكلي للتصميم فقط — سيظهر الترتيب الرسمي بعد ربط مصدر البيانات.","Demo standings for design preview only — official standings will appear after connecting a data source."],
+["آخر الأخبار","Latest News"],
+["هنا ستظهر أخبار الليغا والانتقالات وآخر المستجدات","LaLiga news, transfers and latest updates will appear here"],
+["قسم تجريبي · بانتظار ربط مصدر الأخبار","Demo section · awaiting news source"],
+["تحليلات وإحصائيات الأندية واللاعبين","Club and player analysis and statistics"],
+["قسم تجريبي · سيُضاف لاحقاً","Demo section · planned for a later phase"],
+["← رجوع","← Back"],["العودة للصفحة السابقة","Return to previous page"],
+["جدول المباريات والنتائج المباشرة وترتيب الدوري.","Fixtures, live scores and league standings."],
+["هذا القسم قيد التجهيز — البيانات الحقيقية ستُربط لاحقاً.","This section is being prepared — official data will be connected later."],
+["أنشئ تشكيلتك، اختر القائد، تابع النقاط ونافس في الترتيب.","Build your squad, choose your captain, track points and compete in the rankings."],
+["هذا القسم قيد التجهيز.","This section is being prepared."],
+["أخبار الليغا، الانتقالات، الإصابات والتقارير.","LaLiga news, transfers, injuries and reports."],
+["إعدادات اللغة والتنبيهات والملف الشخصي.","Language settings, notifications and your profile."],
+["التسجيل والدفع سيضافان في المرحلة الأخيرة.","Registration and payments will be added in the final stage."]
+];
+const LANG_TO_EN = new Map(LANG_PAIRS);
+const LANG_TO_AR = new Map(LANG_PAIRS.map(([ar,en]) => [en,ar]));
 let currentLanguage = "ar";
 function setLanguage(lang){
   if(lang!=="ar" && lang!=="en") return;
-  if(lang===currentLanguage) return;
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  const lookup = lang==="en" ? LANG_TO_EN : LANG_TO_AR;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
   for(const node of nodes){
-    const original=node.nodeValue;
-    const trimmed=original.trim();
+    const original = node.nodeValue;
+    const trimmed = original.trim();
     if(!trimmed) continue;
-    const translated=lang==="en" ? LANG_TEXT[trimmed] : Object.keys(LANG_TEXT).find(k=>LANG_TEXT[k]===trimmed);
-    if(translated){const lead=original.match(/^\s*/)[0];const tail=original.match(/\s*$/)[0];node.nodeValue=lead+translated+tail;}
+    const translated = lookup.get(trimmed);
+    if(translated !== undefined){
+      const lead = original.match(/^\\s*/)[0];
+      const tail = original.match(/\\s*$/)[0];
+      node.nodeValue = lead + translated + tail;
+    }
   }
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll(".pill[onclick]").forEach(btn=>{btn.style.opacity=(btn.textContent.trim()===(lang==="ar"?"العربية":"English"))?"1":".6";});
-  currentLanguage=lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll(".pill[onclick]").forEach(btn=>{
+    btn.style.opacity = btn.textContent.trim()===(lang==="ar"?"العربية":"English") ? "1" : ".6";
+  });
+  currentLanguage = lang;
 }
 let pageHistory=["home"];function showPage(id){if(pageHistory[pageHistory.length-1]!==id)pageHistory.push(id);renderPage(id)}function goBack(){if(pageHistory.length>1)pageHistory.pop();renderPage(pageHistory[pageHistory.length-1]||'home')}function renderPage(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
