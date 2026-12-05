@@ -204,6 +204,18 @@ nav button.active:after{background:var(--arena-red)}
 .hub-subpage .backbtn{background:var(--arena-navy);border-color:var(--arena-navy)}
 @media(max-width:520px){main{background:transparent}}
 
+
+/* Reference-style Fantasy chip information sheet */
+.chip-modal{position:fixed;inset:0;z-index:50;background:#260d2bb8;display:none;align-items:flex-end;justify-content:center}
+.chip-modal.open{display:flex}
+.chip-sheet{width:100%;max-width:520px;min-height:64vh;max-height:90vh;overflow:auto;background:#fbf9fb;color:#35103d;border-radius:34px 34px 0 0;padding:18px 24px calc(28px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column;align-items:center}
+.chip-sheet .sheet-handle{margin-bottom:34px}
+.chip-emblem{width:150px;height:150px;border-radius:34px;background:linear-gradient(145deg,#16d5ed,#5e7cff);color:white;display:grid;place-items:center;font-size:72px;font-weight:900;margin:0 auto 40px;clip-path:polygon(50% 0,66% 12%,86% 10%,91% 30%,100% 50%,91% 70%,86% 90%,66% 88%,50% 100%,34% 88%,14% 90%,9% 70%,0 50%,9% 30%,14% 10%,34% 12%)}
+.chip-sheet h2{font-size:26px;margin:0 0 26px;font-weight:800}
+.chip-description{font-size:16px;line-height:1.45;white-space:pre-line;margin:0 0 30px;flex:1}
+.chip-action{width:100%;border:0;border-radius:40px;padding:18px 14px;background:#30aa58;color:#fff;font-size:17px;font-weight:600;min-height:58px}
+.chip-action.cancel{background:#ed0030}
+.chip-action:disabled{background:#eee9ef;color:#9b829e}
 </style>
 </head>
 <body>
@@ -239,7 +251,7 @@ nav button.active:after{background:var(--arena-red)}
 <div id="listView" hidden><div id="startingList" class="pitch-list"></div><div class="bench-title" style="margin:14px">دكة البدلاء</div><div id="benchList" class="pitch-list"></div></div>
 <div class="heading" style="margin-top:18px"><h2 style="color:#35103d;font-size:16px">اختيار اللاعبين</h2></div>
 <div class="squad-tools"><button class="selected" onclick="filterPlayers('ALL',this)">الكل</button><button onclick="filterPlayers('GK',this)">حراس</button><button onclick="filterPlayers('DEF',this)">دفاع</button><button onclick="filterPlayers('MID',this)">وسط</button><button onclick="filterPlayers('FWD',this)">هجوم</button></div><div id="playerPool" class="player-pool"></div>
-<div class="chips-panel"><h2>Gameweek Chips</h2><p>Choose one chip for this gameweek. Each chip can be used once per season.</p><div class="chips-grid"><button class="chip-card" id="chipTripleCaptain" onclick="activateGameweekChip('tripleCaptain')"><b>Triple Captain</b><small>Captain points are tripled</small><span class="chip-status">Available</span></button><button class="chip-card" id="chipBenchBoost" onclick="activateGameweekChip('benchBoost')"><b>Bench Boost</b><small>All 15 players score points</small><span class="chip-status">Available</span></button><button class="chip-card" id="chipWildcard" onclick="activateGameweekChip('wildcard')"><b>Wildcard</b><small>Unlimited transfers this gameweek</small><span class="chip-status">Available</span></button><button class="chip-card" id="chipFreeHit" onclick="activateGameweekChip('freeHit')"><b>Free Hit</b><small>Temporary squad for one gameweek</small><span class="chip-status">Available</span></button></div><p id="chipMessage" class="squad-message">No chip activated.</p></div>
+<div class="chips-panel"><h2>Gameweek Chips</h2><p>Choose one chip for this gameweek. Each chip can be used once per season.</p><div class="chips-grid"><button class="chip-card" id="chipTripleCaptain" onclick="openChipInfo('tripleCaptain')"><b>Triple Captain</b><small>Captain points are tripled</small><span class="chip-status">Available</span></button><button class="chip-card" id="chipBenchBoost" onclick="openChipInfo('benchBoost')"><b>Bench Boost</b><small>All 15 players score points</small><span class="chip-status">Available</span></button><button class="chip-card" id="chipWildcard" onclick="openChipInfo('wildcard')"><b>Wildcard</b><small>Unlimited transfers this gameweek</small><span class="chip-status">Available</span></button><button class="chip-card" id="chipFreeHit" onclick="openChipInfo('freeHit')"><b>Free Hit</b><small>Temporary squad for one gameweek</small><span class="chip-status">Available</span></button></div><p id="chipMessage" class="squad-message">No chip activated.</p></div>
 <div class="captain-controls"><div><label for="captainSelect">⭐ الكابتن</label><select id="captainSelect" onchange="setCaptain(this.value)"><option value="">اختر الكابتن</option></select></div><div><label for="viceCaptainSelect">نائب الكابتن</label><select id="viceCaptainSelect" onchange="setViceCaptain(this.value)"><option value="">اختر نائب الكابتن</option></select></div></div><div class="squad-bottom"><div><label>حفظ التشكيلة</label><span style="font-size:10px;color:#806887">يتم حفظ الخطة واللاعبين والكابتن</span></div><button class="save-squad" onclick="saveSquad()">حفظ فريقي</button></div><p id="squadMessage" class="squad-message">اختر 15 لاعباً ثم احفظ تشكيلتك.</p><button class="reset-squad" onclick="resetSquad()">مسح التشكيلة</button><div class="sample">اللاعبون والأسعار تجريبية للمعاينة فقط.</div></section>
 
 <section class="page" id="news"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">العودة للصفحة السابقة</span></div><div class="tag">LALIGA FANTASY ARENA</div><h1>الأخبار</h1><div class="empty">أخبار الليغا، الانتقالات، الإصابات والتقارير.<br><br>هذا القسم قيد التجهيز.</div></section>
@@ -280,6 +292,8 @@ nav button.active:after{background:var(--arena-red)}
 </div></section><section class="page hub-subpage" id="teamNews"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>أخبار الفريق</h1><div class="empty">أخبار اللاعبين والإصابات والإيقافات قبل كل جولة.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="fixtures"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>المباريات</h1><div class="empty">جدول مباريات الليغا والجولات القادمة.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="priceChanges"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>تغييرات الأسعار</h1><div class="empty">متابعة ارتفاع وانخفاض أسعار اللاعبين.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="difficulty"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>صعوبة المباريات</h1><div class="empty">تصنيف صعوبة مباريات كل نادٍ من جولة إلى أخرى.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="playerStats"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>إحصائيات اللاعبين</h1><div class="empty">إحصائيات النقاط والأهداف والتمريرات والتصديات.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="setPieces"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>منفذو الكرات الثابتة</h1><div class="empty">قائمة منفذي ركلات الجزاء والركنيات والركلات الحرة.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><div id="playerModal" class="player-modal" onclick="if(event.target===this)closePlayerDetails()"><div class="player-sheet"><button class="player-modal-close" onclick="closePlayerDetails()">×</button><div class="sheet-handle"></div><div id="playerModalContent"></div></div></div>
 </main>
 <nav class="ref-bottom-nav"><button data-page="home"><span>▤</span><small>Latest</small></button><button class="active" data-page="fantasyHub"><span>♧</span><small>Fantasy</small></button><button data-page="matches"><span>♛</span><small>Season</small></button><button data-page="news"><span>⌕</span><small>Explore</small></button><button data-page="account"><span>•••</span><small>More</small></button></nav>
+
+<div class="chip-modal" id="chipModal" onclick="if(event.target===this)closeChipInfo()"><div class="chip-sheet"><div class="sheet-handle"></div><div class="chip-emblem" id="chipEmblem">★</div><h2 id="chipTitle">Triple Captain</h2><div class="chip-description" id="chipDescription"></div><button class="chip-action" id="chipAction" onclick="confirmChipFromSheet()">Play Chip</button></div></div>
 <script>
 const LANG_PAIRS = [
 ["منصة كرة القدم الإسبانية","Spanish football platform"],
@@ -445,10 +459,39 @@ function renderTransfers(){
  document.getElementById("transferBank").textContent=bank.toFixed(1);
  document.getElementById("transferCurrentSquad").innerHTML=chosen.map(p=>'<div class="transfer-owned-row"><span><b>'+p.n+'</b><small>'+p.club+' · '+p.pos+' · £'+p.price.toFixed(1)+'m</small></span><button '+(used&&!activeGameweekChip?'disabled':'')+' onclick="openPlayerPicker('+p.id+')">Replace</button></div>').join("")||'<p class="empty">Pick your squad first in Pick Team.</p>';
 }
+const CHIP_INFO={
+ tripleCaptain:{title:"Triple Captain",symbol:"C",description:"The points scored by your captain will be tripled instead of doubled in a Gameweek.\n\nIt can be cancelled at any time before the Gameweek deadline.\n\nThis chip boosts your captain’s score for one Gameweek."},
+ benchBoost:{title:"Bench Boost",symbol:"⬆",description:"The points scored by your benched players in a Gameweek will be added to your total.\n\nIt can be cancelled at any time before the Gameweek deadline.\n\nAll players in your squad can contribute points this Gameweek."},
+ wildcard:{title:"Wildcard",symbol:"★",description:"Make unlimited permanent transfers in a Gameweek without incurring the usual points cost for each transfer.\n\nOnce activated, the transfers are permanent for your squad."},
+ freeHit:{title:"Free Hit",symbol:"FREE",description:"Make unlimited free transfers for a single Gameweek. In the next Gameweek, your squad will return to how it was at the start of the last Gameweek.\n\nThis chip cannot be cancelled after you play it."}
+};
+let chipSheetSelection="";
+function openChipInfo(chip){
+ chipSheetSelection=chip;const info=CHIP_INFO[chip];if(!info)return;
+ document.getElementById("chipTitle").textContent=info.title;
+ document.getElementById("chipEmblem").textContent=info.symbol;
+ document.getElementById("chipDescription").textContent=info.description;
+ const used=usedGameweekChips.includes(chip),active=activeGameweekChip===chip;
+ const action=document.getElementById("chipAction");
+ action.textContent=used?(active?"Cancel Chip":"Already Played"):"Play Chip";
+ action.className="chip-action"+(active?" cancel":"");
+ action.disabled=used&&!active;
+ document.getElementById("chipModal").classList.add("open");
+}
+function closeChipInfo(){document.getElementById("chipModal").classList.remove("open");}
+function confirmChipFromSheet(){
+ const chip=chipSheetSelection;if(!chip)return;
+ if(activeGameweekChip===chip){
+  activeGameweekChip="";usedGameweekChips=usedGameweekChips.filter(x=>x!==chip);
+  localStorage.setItem("arenaActiveChip","");localStorage.setItem("arenaUsedChips",JSON.stringify(usedGameweekChips));
+  document.getElementById("chipMessage").textContent=CHIP_INFO[chip].title+" cancelled before the deadline.";
+ }else activateGameweekChip(chip);
+ closeChipInfo();renderChips();renderTransfers();
+}
 function activateGameweekChip(chip){
  const names={tripleCaptain:"Triple Captain",benchBoost:"Bench Boost",wildcard:"Wildcard",freeHit:"Free Hit"};
  const message=document.getElementById("chipMessage");
- if(usedGameweekChips.includes(chip)){message.textContent=names[chip]+" has already been used this season.";return;}
+ if(usedGameweekChips.includes(chip)){message.textContent=names[chip]+" has already been used.";return;}
  if(activeGameweekChip&&activeGameweekChip!==chip){message.textContent="Only one chip can be active in a gameweek.";return;}
  activeGameweekChip=chip;usedGameweekChips.push(chip);
  localStorage.setItem("arenaActiveChip",chip);localStorage.setItem("arenaUsedChips",JSON.stringify(usedGameweekChips));
