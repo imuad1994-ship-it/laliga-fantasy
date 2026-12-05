@@ -155,6 +155,55 @@ main{padding-bottom:205px!important}
 .chips-panel h2,.transfer-team-panel h2{font-size:18px;margin:0 0 6px}.chips-panel p,.transfer-team-panel p{font-size:12px;color:#806b84;margin:4px 0 12px}
 .chips-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.chip-card{padding:13px 10px;border:1px solid #dfd3e2;border-radius:12px;background:#f8f5f9;color:#32113b;text-align:left;display:flex;flex-direction:column;gap:6px}.chip-card b{font-size:13px}.chip-card small{font-size:10px;color:#806b84;line-height:1.35}.chip-card .chip-status{font-size:11px;font-weight:800;color:#278b58}.chip-card:disabled{opacity:.55}
 .transfer-owned-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eee8ef}.transfer-owned-row span{display:flex;flex-direction:column;gap:3px;color:#32113b}.transfer-owned-row small{font-size:11px;color:#806b84}.transfer-owned-row button{border:1px solid #4b1552;border-radius:18px;padding:8px 14px;background:#fff;color:#4b1552}.transfer-owned-row button:disabled{opacity:.35}
+
+/* Fantasy Arena / LaLiga visual identity — preserve the existing reference layout */
+:root{--arena-navy:#17233f;--arena-red:#e84a5f;--arena-gold:#f2b544;--arena-cream:#f7f5f1;--arena-ink:#24283a;--arena-line:#e4e1dc;--arena-purple:#563b70}
+:root{--red:var(--arena-red);--bg:var(--arena-cream);--panel:#fff;--muted:#747787;--line:var(--arena-line)}
+body{background:var(--arena-cream);color:var(--arena-ink)}
+header .brand{color:var(--arena-navy)}
+header .pill{background:#fff;color:var(--arena-navy);border-color:#ded9d1}
+.hero{background:linear-gradient(115deg,#fff0ed 0%,#f4f0eb 48%,#e9eef7 100%);border-color:#e5d8d2;color:var(--arena-navy)}
+.hero h1,.hero .eyebrow{color:var(--arena-navy)}
+.hero h1 em{color:var(--arena-red)}
+.hero p{color:#656b7c}
+.cta,.hero .cta{background:var(--arena-red);box-shadow:0 7px 18px #e84a5f30}
+nav{background:#fffF;border-top-color:#e7e2dc}
+nav button{color:#818392}
+nav button.active{color:var(--arena-navy)}
+nav button.active:after{background:var(--arena-red)}
+.heading button{color:var(--arena-red)}
+.match-tabs button.selected{background:var(--arena-navy);border-color:var(--arena-navy);color:#fff}
+.roundbar button{background:#fff;color:var(--arena-navy);border-color:#ded9d1}
+.fixture-status,.status{color:#b7791f}
+.hub-hero{background:linear-gradient(125deg,#17233f 0%,#28466b 54%,#e84a5f 100%);box-shadow:0 14px 35px #17233f24}
+.hub-primary{background:var(--arena-gold);color:var(--arena-navy)}
+.hub-tabs{background:#f0ece6}
+.hub-tabs button.selected{color:var(--arena-navy)}
+.hub-menu-item{color:var(--arena-navy)}
+.hub-ico{background:#f5e9e5;color:var(--arena-red)}
+.fantasy-screen{color:var(--arena-navy)}
+.fantasy-screen .fantasy-intro{color:#727587}
+.fantasy-screen .squad-summary>div{border-color:#e7e1da;color:var(--arena-navy)}
+.fantasy-screen .squad-summary b{color:var(--arena-navy)}
+.fantasy-screen .position-counts span{background:#f1eee9;color:var(--arena-navy)}
+.pitch-tabs{background:#eee9e2}
+.pitch-tabs button{color:var(--arena-navy)}
+.pitch-tabs button.active{color:var(--arena-red)}
+.pitch-tools select,.captain-controls select{border-color:#d9d3ca;color:var(--arena-navy)}
+.pitch-player .role-mark{background:var(--arena-red)}
+.pitch-player .role-mark.vice-mark{background:var(--arena-gold);color:var(--arena-navy)}
+.fantasy-screen .squad-tools button{background:#f1eee9;color:var(--arena-navy);border-color:#e2dcd3}
+.fantasy-screen .squad-tools button.selected{background:var(--arena-navy);color:#fff}
+.fantasy-screen .player-option button{background:var(--arena-navy);border-color:var(--arena-navy)}
+.fantasy-screen .squad-bottom{border-color:#e5ded5}
+.fantasy-screen .save-squad{background:var(--arena-red)}
+.fantasy-screen .squad-message{color:#747787}
+.player-hero{background:linear-gradient(110deg,#17233f,#e84a5f);color:#fff}
+.player-portrait{background:linear-gradient(145deg,#28466b,#e84a5f)}
+.player-modal-bottom button:last-child{background:var(--arena-navy)}
+.hub-subpage .backbtn{background:var(--arena-navy);border-color:var(--arena-navy)}
+@media(max-width:520px){main{background:transparent}}
+
 </style>
 </head>
 <body>
