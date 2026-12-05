@@ -113,6 +113,22 @@ body>main>header{display:none!important}
 .ref-bottom-nav button small{font-size:11px}.ref-bottom-nav button.active{color:#35103d;font-weight:800}
 .hub-subpage{color:#32113b!important}
 @media(min-width:600px){.ref-hero{margin:0 12px}.ref-tabs{margin:0 12px 12px}}
+
+/* Reference app switcher strip and bottom navigation */
+main{padding-bottom:205px!important}
+.ref-shortcuts{position:fixed;z-index:21;left:0;right:0;bottom:84px;height:88px;box-sizing:border-box;margin:0;padding:8px 14px 7px;display:flex;align-items:stretch;gap:9px;overflow-x:auto;overflow-y:hidden;background:#fff}
+.ref-shortcuts button{position:relative;flex:0 0 116px;min-width:116px;height:72px;margin:0;border:0;border-radius:17px;background:#f4f1f5;color:#32113b;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px;gap:5px}
+.ref-shortcuts button b{font-size:11px;white-space:nowrap;font-weight:700}
+.ref-shortcuts button .shortcut-icon{height:26px;font-size:18px;display:flex;align-items:center;white-space:nowrap}
+.ref-shortcuts button strong{float:right;margin-left:18px}
+.ref-shortcuts button.profile-chip{flex:0 0 76px;min-width:76px;background:transparent;padding:0;align-items:center;justify-content:center}
+.profile-avatar{width:70px;height:70px;border-radius:50%;border:2px solid #b34de2;outline:2px solid #42d9c5;outline-offset:-5px;display:grid;place-items:center;background:#fff;color:#35103d;font-size:16px;font-weight:800}
+.ref-bottom-nav{height:76px;padding:5px 10px calc(5px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);background:#fff;border-top:0;box-shadow:0 -3px 12px #28193408}
+.ref-bottom-nav button{font-size:25px;gap:1px}
+.ref-bottom-nav button span{height:31px;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1}
+.ref-bottom-nav button small{font-size:11px;font-weight:500}
+.ref-bottom-nav button.active{color:#35103d}
+@media(min-width:600px){.ref-shortcuts{left:50%;right:auto;transform:translateX(-50%);width:min(100%,520px)}.ref-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,520px)}}
 </style>
 </head>
 <body>
@@ -167,10 +183,16 @@ body>main>header{display:none!important}
  <button onclick="showPage('playerStats')"><b>Player Statistics</b><span>›</span></button>
  <button onclick="showPage('setPieces')"><b>Set Piece Takers</b><span>›</span></button>
 </div>
-<div class="ref-shortcuts"><button onclick="showPage('news')">🗞️<b>Fantasy News</b></button><button onclick="showPage('matches')">⚽<b>Matches</b></button><button onclick="showPage('account')">👤<b>My Account</b></button></div>
+<div class="ref-shortcuts">
+<button class="profile-chip" onclick="showPage('account')"><span class="profile-avatar">MA</span></button>
+<button onclick="showPage('news')"><span class="shortcut-icon">🌈</span><b>PL Companion</b></button>
+<button onclick="showPage('account')"><span class="shortcut-icon">🛡️ 🟦 🟣</span><b>Following <strong>8</strong></b></button>
+<button onclick="showPage('matches')"><span class="shortcut-icon">🔴　v　🔵</span><b>Matches</b></button>
+<button onclick="showPage('fantasyHub')"><span class="shortcut-icon">⚽</span><b>Fantasy</b></button>
+</div>
 </section></section><section class="page hub-subpage" id="challenge"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>Challenge</h1><div class="empty">التحديات والمنافسات الخاصة ستتوفر هنا.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="draft"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>Draft</h1><div class="empty">نظام الدرفت واختيار اللاعبين بالتناوب قيد التجهيز.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="transfers"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>الانتقالات</h1><div class="empty">هنا ستدير انتقالات اللاعبين وتتابع عدد الانتقالات المتاحة.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="teamNews"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>أخبار الفريق</h1><div class="empty">أخبار اللاعبين والإصابات والإيقافات قبل كل جولة.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="fixtures"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>المباريات</h1><div class="empty">جدول مباريات الليغا والجولات القادمة.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="priceChanges"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>تغييرات الأسعار</h1><div class="empty">متابعة ارتفاع وانخفاض أسعار اللاعبين.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="difficulty"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>صعوبة المباريات</h1><div class="empty">تصنيف صعوبة مباريات كل نادٍ من جولة إلى أخرى.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="playerStats"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>إحصائيات اللاعبين</h1><div class="empty">إحصائيات النقاط والأهداف والتمريرات والتصديات.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="setPieces"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>منفذو الكرات الثابتة</h1><div class="empty">قائمة منفذي ركلات الجزاء والركنيات والركلات الحرة.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><div id="playerModal" class="player-modal" onclick="if(event.target===this)closePlayerDetails()"><div class="player-sheet"><button class="player-modal-close" onclick="closePlayerDetails()">×</button><div class="sheet-handle"></div><div id="playerModalContent"></div></div></div>
 </main>
-<nav class="ref-bottom-nav"><button data-page="home">▤<small>Latest</small></button><button class="active" data-page="fantasyHub">♧<small>Fantasy</small></button><button data-page="matches">♛<small>Season</small></button><button data-page="news">⌕<small>Explore</small></button><button data-page="account">•••<small>More</small></button></nav>
+<nav class="ref-bottom-nav"><button data-page="home"><span>▤</span><small>Latest</small></button><button class="active" data-page="fantasyHub"><span>♧</span><small>Fantasy</small></button><button data-page="matches"><span>♛</span><small>Season</small></button><button data-page="news"><span>⌕</span><small>Explore</small></button><button data-page="account"><span>•••</span><small>More</small></button></nav>
 <script>
 const LANG_PAIRS = [
 ["منصة كرة القدم الإسبانية","Spanish football platform"],
