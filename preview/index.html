@@ -129,6 +129,21 @@ main{padding-bottom:205px!important}
 .ref-bottom-nav button small{font-size:11px;font-weight:500}
 .ref-bottom-nav button.active{color:#35103d}
 @media(min-width:600px){.ref-shortcuts{left:50%;right:auto;transform:translateX(-50%);width:min(100%,520px)}.ref-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,520px)}}
+
+.open-picker-btn{width:100%;height:50px;margin:10px 0 14px;border:0;border-radius:14px;background:#3b0644;color:white;font-size:16px;font-weight:700}
+.player-select-page{padding-bottom:40px}.player-select-page h1{margin:8px 0 18px;color:#32113b}
+.picker-bank{padding:14px 18px;border-radius:14px;background:linear-gradient(110deg,#5be0ed,#6477f3);color:#32113b;text-align:center;font-size:18px;margin-bottom:14px}
+.picker-search{width:100%;height:58px;border:1.5px solid #d8cadb;border-radius:13px;padding:0 18px;font-size:17px;background:#fff;color:#32113b;box-sizing:border-box;margin-bottom:12px}
+.picker-filters{display:flex;gap:10px;margin-bottom:16px}.picker-filters select{flex:1;min-width:0;height:48px;border:1.5px solid #d8cadb;border-radius:12px;background:#fff;color:#32113b;padding:0 10px;font-size:14px}
+.outgoing-player{padding:14px 16px;margin-bottom:14px;border-radius:14px;background:#f1edf3;display:flex;flex-direction:column;gap:4px;color:#32113b}.outgoing-player small{color:#806b84;font-size:10px;font-weight:800}.outgoing-player span{font-size:12px;color:#806b84}
+.picker-table-head,.picker-row{display:grid;grid-template-columns:minmax(125px,1.7fr) .55fr .75fr .8fr;align-items:center;gap:5px}
+.picker-table-head{padding:10px 6px;color:#806b84;font-size:11px;font-weight:800}
+.picker-row{position:relative;padding:13px 6px;border-bottom:1px solid #eee8ef;color:#32113b;font-size:12px}
+.picker-player{display:flex;align-items:center;gap:8px;min-width:0}.picker-player>span:last-child{min-width:0;display:flex;flex-direction:column;gap:3px}
+.picker-player b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.picker-player small{font-size:10px;color:#806b84}
+.picker-kit{width:36px;height:42px;flex:0 0 36px;border-radius:8px;background:#eae4ee;color:#4a2054;display:grid;place-items:center;font-size:10px;font-weight:800}
+.picker-row button{grid-column:1/-1;height:38px;border:0;border-radius:10px;background:#3b0644;color:#fff;font-size:13px;font-weight:700;margin-top:7px}.picker-row button:disabled{background:#eee9ef;color:#927f96}
+@media(min-width:600px){.player-select-page{max-width:650px;margin:auto}.picker-row{grid-template-columns:minmax(180px,1.7fr) .6fr .8fr .9fr 100px}.picker-row button{grid-column:auto;margin:0}}
 </style>
 </head>
 <body>
@@ -152,7 +167,8 @@ main{padding-bottom:205px!important}
 <div class="tag">LALIGA FANTASY ARENA</div><h1 class="fantasy-title">فريقي</h1><p class="fantasy-intro">كوّن تشكيلتك الأساسية وحدد البدلاء. اضغط لاعباً ثم لاعباً آخر لتبديل موقعيهما.</p>
 <div class="squad-summary"><div><small>الميزانية المتبقية</small><b id="budgetLeft">100.0</b><small>مليون</small></div><div><small>عدد اللاعبين</small><b id="squadCount">0 / 15</b><small>لاعباً</small></div><div><small>أكبر عدد من النادي</small><b id="clubLimit">0 / 3</b><small>حد النادي</small></div></div>
 <div class="squad-progress"><span id="squadProgress"></span></div><div class="position-counts"><span id="gkCount">حراس 0/2</span><span id="defCount">دفاع 0/5</span><span id="midCount">وسط 0/5</span><span id="fwdCount">هجوم 0/3</span></div>
-<div class="pitch-tabs"><button id="pitchTab" class="active" onclick="setPitchView('pitch')">الملعب</button><button id="listTab" onclick="setPitchView('list')">القائمة</button></div>
+<button class="open-picker-btn" onclick="openPlayerPicker()">＋ Add Player</button>
+ <div class="pitch-tabs"><button id="pitchTab" class="active" onclick="setPitchView('pitch')">الملعب</button><button id="listTab" onclick="setPitchView('list')">القائمة</button></div>
 <div class="pitch-tools"><span style="font-size:12px;color:#684b70">الخطة والتشكيلة</span><select id="formationSelect" onchange="setFormation(this.value)"><option value="4-4-2">4-4-2</option><option value="4-3-3">4-3-3</option><option value="3-5-2">3-5-2</option><option value="3-4-3">3-4-3</option><option value="5-3-2">5-3-2</option><option value="5-4-1">5-4-1</option><option value="4-5-1">4-5-1</option></select></div>
 <div id="pitchView">
 <div class="football-pitch"><div class="pitch-brand"><span>⚽ Fantasy</span><span>Fantasy ⚽</span></div><div class="pitch-goal"></div><div class="pitch-box"></div><div class="pitch-arc"></div><div class="pitch-lines"></div><div class="pitch-circle"></div>
@@ -164,6 +180,16 @@ main{padding-bottom:205px!important}
 <div class="heading" style="margin-top:18px"><h2 style="color:#35103d;font-size:16px">اختيار اللاعبين</h2></div>
 <div class="squad-tools"><button class="selected" onclick="filterPlayers('ALL',this)">الكل</button><button onclick="filterPlayers('GK',this)">حراس</button><button onclick="filterPlayers('DEF',this)">دفاع</button><button onclick="filterPlayers('MID',this)">وسط</button><button onclick="filterPlayers('FWD',this)">هجوم</button></div><div id="playerPool" class="player-pool"></div>
 <div class="captain-controls"><div><label for="captainSelect">⭐ الكابتن</label><select id="captainSelect" onchange="setCaptain(this.value)"><option value="">اختر الكابتن</option></select></div><div><label for="viceCaptainSelect">نائب الكابتن</label><select id="viceCaptainSelect" onchange="setViceCaptain(this.value)"><option value="">اختر نائب الكابتن</option></select></div></div><div class="squad-bottom"><div><label>حفظ التشكيلة</label><span style="font-size:10px;color:#806887">يتم حفظ الخطة واللاعبين والكابتن</span></div><button class="save-squad" onclick="saveSquad()">حفظ فريقي</button></div><p id="squadMessage" class="squad-message">اختر 15 لاعباً ثم احفظ تشكيلتك.</p><button class="reset-squad" onclick="resetSquad()">مسح التشكيلة</button><div class="sample">اللاعبون والأسعار تجريبية للمعاينة فقط.</div></section>
+<section class="page player-select-page" id="playerSelect">
+<div class="backrow"><button class="backbtn" onclick="goBack()">← Back</button><span class="backhint">PLAYER MARKET</span></div>
+<div class="tag">LALIGA FANTASY ARENA</div><h1>Player Selection</h1>
+<div class="picker-bank">Bank <b>£<span id="pickerBank">100.0</span>m</b></div>
+<input id="pickerSearch" class="picker-search" type="search" placeholder="⌕  Search by name" oninput="renderPlayerPicker()">
+<div class="picker-filters"><select id="pickerPosition" onchange="renderPlayerPicker()"><option value="ALL">All positions</option><option value="GK">Goalkeepers</option><option value="DEF">Defenders</option><option value="MID">Midfielders</option><option value="FWD">Forwards</option></select><select id="pickerClub" onchange="renderPlayerPicker()"><option value="ALL">All clubs</option></select></div>
+<div id="outgoingPlayer" class="outgoing-player" hidden></div>
+<div class="picker-table-head"><span>Player</span><span>Form</span><span>Price</span><span>Selected</span></div>
+<div id="pickerResults" class="picker-results"></div><p class="sample">Player prices and statistics are demo data in this preview.</p>
+</section>
 <section class="page" id="news"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">العودة للصفحة السابقة</span></div><div class="tag">LALIGA FANTASY ARENA</div><h1>الأخبار</h1><div class="empty">أخبار الليغا، الانتقالات، الإصابات والتقارير.<br><br>هذا القسم قيد التجهيز.</div></section>
 <section class="page" id="account"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">العودة للصفحة السابقة</span></div><div class="tag">LALIGA FANTASY ARENA</div><h1>حسابي</h1><div class="empty">إعدادات اللغة والتنبيهات والملف الشخصي.<br><br>التسجيل والدفع سيضافان في المرحلة الأخيرة.</div></section>
 
@@ -335,6 +361,46 @@ function beginSubstitution(){if(!activeDetailPlayer)return;pendingSubstituteId=a
 function setDetailCaptain(kind){if(!activeDetailPlayer)return;if(kind==="captain")setCaptain(String(activeDetailPlayer.id));else setViceCaptain(String(activeDetailPlayer.id));renderPlayerDetails(activeDetailPlayer);renderFantasy();}
 function openPlayerDetails(id){const p=DEMO_PLAYERS.find(x=>x.id===id);if(!p)return;activeDetailPlayer=p;renderPlayerDetails(p);document.getElementById("playerModal").classList.add("open");}
 function renderPlayerDetails(p){const ar=document.documentElement.lang==="ar",isStarter=startingXI.includes(p.id),opponent=["ريال مدريد","برشلونة","أتلتيكو مدريد","إشبيلية","فياريال"][p.id%5],pos=posName(p.pos);const title=ar?pos:({GK:"Goalkeeper",DEF:"Defender",MID:"Midfielder",FWD:"Forward"}[p.pos]);document.getElementById("playerModalContent").innerHTML='<div class="player-hero"><div class="player-portrait">👕</div><div class="player-hero-info"><small>'+title+'</small><h2>'+p.n+'</h2><p>'+p.club+'</p></div></div><div class="player-actions"><button onclick="closePlayerDetails()">'+(ar?"ملف اللاعب":"Player Profile")+' ↗</button><button onclick="closePlayerDetails()">'+(ar?"قميص اللاعب":"Buy Player Shirt")+' ↗</button></div><div class="player-price-card"><span>'+(ar?"السعر":"Price")+'</span><b>£'+p.price.toFixed(1)+'m</b><span>'+(ar?"توقعات السعر":"Price predictions")+'　›</span></div><div class="player-stats-card"><div><small>'+(ar?"نقاط / مباراة":"Pts / Match")+'</small><b>'+(4.1+(p.id%11)/10).toFixed(1)+'</b><small>'+(ar?"تجريبي":"Demo")+'</small></div><div><small>'+(ar?"الفورمة":"Form")+'</small><b>'+(3.5+(p.id%15)/10).toFixed(1)+'</b><small>5 '+(ar?"مباريات":"matches")+'</small></div><div><small>'+(ar?"نسبة الاختيار":"Selected")+'</small><b>'+(6+(p.id*7)%35)+'.'+(p.id%10)+'%</b><small>'+(ar?"تجريبي":"Demo")+'</small></div></div><div class="player-fixtures-card"><div class="player-fixtures-title">'+(ar?"الفورمة والمباريات":"Form & Fixtures")+'</div><div class="player-fixtures"><span>GW'+(14)+'</span><span>GW15</span><span>GW16</span><span>GW17</span><span>GW18</span><b>'+(ar?"4 نقاط":"4 pts")+'</b><b>'+opponent.slice(0,3)+'</b><b>ATM</b><b>SEV</b><b>VIL</b></div></div><div class="player-modal-bottom"><button onclick="setDetailCaptain(\'captain\')">'+(ar?"⭐ الكابتن":"⭐ Captain")+'</button><button onclick="setDetailCaptain(\'vice\')">'+(ar?"نائب الكابتن":"Vice-captain")+'</button><button style="grid-column:1/-1" onclick="closePlayerDetails();openPlayerPicker('+p.id+')">'+(ar?"استبدال اللاعب":"Select Replacement")+'</button></div><p style="font-size:10px;color:#8b778e;text-align:center">'+(ar?"الإحصائيات والمباريات المعروضة تجريبية للمعاينة":"Displayed stats and fixtures are demo data for preview")+'</p>';}
+
+
+let pickerOutgoingId=null;
+function openPlayerPicker(outgoingId=null){
+ pickerOutgoingId=outgoingId;
+ document.getElementById("pickerSearch").value="";
+ document.getElementById("pickerPosition").value=outgoingId!==null?(DEMO_PLAYERS.find(p=>p.id===outgoingId)?.pos||"ALL"):"ALL";
+ const clubs=[...new Set(DEMO_PLAYERS.map(p=>p.club))].sort();
+ document.getElementById("pickerClub").innerHTML='<option value="ALL">All clubs</option>'+clubs.map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+ renderPlayerPicker();showPage("playerSelect");
+}
+function renderPlayerPicker(){
+ const chosen=getChosen(),spent=chosen.reduce((s,p)=>s+p.price,0),outgoing=DEMO_PLAYERS.find(p=>p.id===pickerOutgoingId),bank=100-spent+(outgoing?outgoing.price:0);
+ document.getElementById("pickerBank").textContent=bank.toFixed(1);
+ const out=document.getElementById("outgoingPlayer");
+ if(outgoing){out.hidden=false;out.innerHTML='<small>OUTGOING PLAYER</small><b>'+outgoing.n+'</b><span>'+outgoing.club+' · '+outgoing.pos+' · £'+outgoing.price.toFixed(1)+'m</span>';}else out.hidden=true;
+ const q=document.getElementById("pickerSearch").value.trim().toLowerCase(),pos=document.getElementById("pickerPosition").value,club=document.getElementById("pickerClub").value;
+ const rows=DEMO_PLAYERS.filter(p=>p.id!==pickerOutgoingId&&(!q||p.n.toLowerCase().includes(q)||p.club.toLowerCase().includes(q))&&(pos==="ALL"||p.pos===pos)&&(club==="ALL"||p.club===club));
+ document.getElementById("pickerResults").innerHTML=rows.map(p=>{
+  const already=selectedPlayers.includes(p.id),clubCount=chosen.filter(x=>x.club===p.club&&x.id!==pickerOutgoingId).length;
+  const affordable=p.price<=bank,validPos=!outgoing||outgoing.pos===p.pos,clubOk=clubCount<3,disabled=already||!affordable||!validPos||!clubOk;
+  const form=(3.2+(p.id%15)/10).toFixed(1),selected=(6+(p.id*7)%35)+"."+(p.id%10)+"%";
+  let label=already?"In team":!validPos?"Wrong pos":!affordable?"Over budget":!clubOk?"Club limit":outgoing?"Replace":"Add";
+  return '<div class="picker-row"><div class="picker-player"><span class="picker-kit">'+p.code+'</span><span><b>'+p.n+'</b><small>'+p.club+' · '+p.pos+'</small></span></div><span>'+form+'</span><b>£'+p.price.toFixed(1)+'m</b><span>'+selected+'</span><button '+(disabled?'disabled':'')+' onclick="buyPickerPlayer('+p.id+')">'+label+'</button></div>';
+ }).join("")||'<div class="empty">No players match your search.</div>';
+}
+function buyPickerPlayer(id){
+ const p=DEMO_PLAYERS.find(x=>x.id===id),outgoing=DEMO_PLAYERS.find(x=>x.id===pickerOutgoingId);if(!p||selectedPlayers.includes(id))return;
+ if(outgoing){
+  const idx=selectedPlayers.indexOf(outgoing.id);if(idx<0)return;
+  selectedPlayers[idx]=p.id;startingXI=startingXI.map(x=>x===outgoing.id?p.id:x);
+  if(String(selectedCaptain)===String(outgoing.id))selectedCaptain="";
+  if(String(selectedViceCaptain)===String(outgoing.id))selectedViceCaptain="";
+ }else{
+  const chosen=getChosen(),limits={GK:2,DEF:5,MID:5,FWD:3};
+  if(chosen.length>=15||chosen.filter(x=>x.pos===p.pos).length>=limits[p.pos]||chosen.filter(x=>x.club===p.club).length>=3||chosen.reduce((s,x)=>s+x.price,0)+p.price>100)return;
+  selectedPlayers.push(p.id);
+ }
+ persistSquadState();pickerOutgoingId=null;renderFantasy();showPage("fantasy");
+}
 
 function renderFantasy(){
  const ar=document.documentElement.lang==="ar",limits={GK:2,DEF:5,MID:5,FWD:3},chosen=getChosen(),spent=chosen.reduce((s,p)=>s+p.price,0),left=100-spent;
