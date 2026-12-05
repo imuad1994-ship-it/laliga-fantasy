@@ -144,6 +144,12 @@ main{padding-bottom:205px!important}
 .picker-kit{width:36px;height:42px;flex:0 0 36px;border-radius:8px;background:#eae4ee;color:#4a2054;display:grid;place-items:center;font-size:10px;font-weight:800}
 .picker-row button{grid-column:1/-1;height:38px;border:0;border-radius:10px;background:#3b0644;color:#fff;font-size:13px;font-weight:700;margin-top:7px}.picker-row button:disabled{background:#eee9ef;color:#927f96}
 @media(min-width:600px){.player-select-page{max-width:650px;margin:auto}.picker-row{grid-template-columns:minmax(180px,1.7fr) .6fr .8fr .9fr 100px}.picker-row button{grid-column:auto;margin:0}}
+
+.transfer-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;padding:15px 8px;background:#f1edf3;border-radius:14px;text-align:center;color:#32113b}
+.transfer-summary div{display:flex;flex-direction:column;gap:5px}.transfer-summary b{font-size:19px}.transfer-summary small{font-size:11px;color:#806b84}
+.transfer-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.transfer-chips div{display:flex;flex-direction:column;gap:6px;padding:13px;border:1px solid #e8dfea;border-radius:13px;background:#fff;color:#32113b}
+.transfer-chips b{font-size:14px}.transfer-chips span{font-size:11px;color:#806b84;line-height:1.4}.transfer-chips small{font-size:10px;color:#9a879e}
 </style>
 </head>
 <body>
@@ -167,7 +173,7 @@ main{padding-bottom:205px!important}
 <div class="tag">LALIGA FANTASY ARENA</div><h1 class="fantasy-title">فريقي</h1><p class="fantasy-intro">كوّن تشكيلتك الأساسية وحدد البدلاء. اضغط لاعباً ثم لاعباً آخر لتبديل موقعيهما.</p>
 <div class="squad-summary"><div><small>الميزانية المتبقية</small><b id="budgetLeft">100.0</b><small>مليون</small></div><div><small>عدد اللاعبين</small><b id="squadCount">0 / 15</b><small>لاعباً</small></div><div><small>أكبر عدد من النادي</small><b id="clubLimit">0 / 3</b><small>حد النادي</small></div></div>
 <div class="squad-progress"><span id="squadProgress"></span></div><div class="position-counts"><span id="gkCount">حراس 0/2</span><span id="defCount">دفاع 0/5</span><span id="midCount">وسط 0/5</span><span id="fwdCount">هجوم 0/3</span></div>
-<button class="open-picker-btn" onclick="openPlayerPicker()">＋ Add Player</button>
+
  <div class="pitch-tabs"><button id="pitchTab" class="active" onclick="setPitchView('pitch')">الملعب</button><button id="listTab" onclick="setPitchView('list')">القائمة</button></div>
 <div class="pitch-tools"><span style="font-size:12px;color:#684b70">الخطة والتشكيلة</span><select id="formationSelect" onchange="setFormation(this.value)"><option value="4-4-2">4-4-2</option><option value="4-3-3">4-3-3</option><option value="3-5-2">3-5-2</option><option value="3-4-3">3-4-3</option><option value="5-3-2">5-3-2</option><option value="5-4-1">5-4-1</option><option value="4-5-1">4-5-1</option></select></div>
 <div id="pitchView">
@@ -207,7 +213,7 @@ main{padding-bottom:205px!important}
 <button onclick="showPage('matches')"><span class="shortcut-icon">🔴　v　🔵</span><b>Matches</b></button>
 <button onclick="showPage('fantasyHub')"><span class="shortcut-icon">⚽</span><b>Fantasy</b></button>
 </div>
-</section></section><section class="page hub-subpage" id="challenge"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>Challenge</h1><div class="empty">التحديات والمنافسات الخاصة ستتوفر هنا.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="draft"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>Draft</h1><div class="empty">نظام الدرفت واختيار اللاعبين بالتناوب قيد التجهيز.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="transfers"><div class="backrow"><button class="backbtn" onclick="goBack()">← Back</button><span class="backhint">FANTASY ARENA</span></div><div class="tag">FANTASY ARENA</div><h1>Transfers</h1><div class="player-select-page" id="playerSelect">
+</section></section><section class="page hub-subpage" id="challenge"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>Challenge</h1><div class="empty">التحديات والمنافسات الخاصة ستتوفر هنا.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="draft"><div class="backrow"><button class="backbtn" onclick="goBack()">← رجوع</button><span class="backhint">Fantasy Arena</span></div><div class="tag">FANTASY ARENA</div><h1>Draft</h1><div class="empty">نظام الدرفت واختيار اللاعبين بالتناوب قيد التجهيز.<br><br><span class="sample">قسم مستقل — البيانات والوظائف الفعلية ستُضاف في مرحلة الربط.</span></div></section><section class="page hub-subpage" id="transfers"><div class="backrow"><button class="backbtn" onclick="goBack()">← Back</button><span class="backhint">FANTASY ARENA</span></div><div class="tag">FANTASY ARENA</div><h1>Transfers</h1><div class="transfer-summary"><div><b id="freeTransferCount">1</b><small>Free transfers</small></div><div><b id="transferCost">0 pts</b><small>Transfer cost</small></div><div><b>£<span id="transferBank">100.0</span>m</b><small>Available budget</small></div></div><div class="transfer-chips"><div><b>Wildcard</b><span>Unlimited squad changes</span><small>Preview</small></div><div><b>Free Hit</b><span>Temporary squad for one gameweek</span><small>Preview</small></div></div><div class="player-select-page" id="playerSelect">
 <div class="backrow"><button class="backbtn" onclick="goBack()">← Back</button><span class="backhint">PLAYER MARKET</span></div>
 <div class="tag">LALIGA FANTASY ARENA</div><h1>Player Selection</h1>
 <div class="picker-bank">Bank <b>£<span id="pickerBank">100.0</span>m</b></div>
@@ -375,6 +381,7 @@ function openPlayerPicker(outgoingId=null){
 function renderPlayerPicker(){
  const chosen=getChosen(),spent=chosen.reduce((s,p)=>s+p.price,0),outgoing=DEMO_PLAYERS.find(p=>p.id===pickerOutgoingId),bank=100-spent+(outgoing?outgoing.price:0);
  document.getElementById("pickerBank").textContent=bank.toFixed(1);
+ const transferBank=document.getElementById("transferBank");if(transferBank)transferBank.textContent=bank.toFixed(1);
  const out=document.getElementById("outgoingPlayer");
  if(outgoing){out.hidden=false;out.innerHTML='<small>OUTGOING PLAYER</small><b>'+outgoing.n+'</b><span>'+outgoing.club+' · '+outgoing.pos+' · £'+outgoing.price.toFixed(1)+'m</span>';}else out.hidden=true;
  const q=document.getElementById("pickerSearch").value.trim().toLowerCase(),pos=document.getElementById("pickerPosition").value,club=document.getElementById("pickerClub").value;
