@@ -289,7 +289,7 @@ function setLanguage(lang){
   set(".backbtn",["← رجوع","← Back"]);
   set(".backhint",["العودة للصفحة السابقة","Return to previous page"]);set(".matches-title",["مركز المباريات","Match Center"]);set(".match-tabs button",[["الجولة القادمة","Upcoming"],["النتائج","Results"]]);set("#roundLabel",["الجولة "+currentRound,"Matchweek "+currentRound]);set(".fixture-meta span:first-child",[["السبت · 20:00","Saturday · 20:00"],["الأحد · 18:30","Sunday · 18:30"],["الأحد · 21:00","Sunday · 21:00"]]);set(".fixture-status",["قادمة","Upcoming"]);set(".fixture-teams strong",[["ريال مدريد","Real Madrid"],["برشلونة","Barcelona"],["أتلتيكو مدريد","Atlético Madrid"],["إشبيلية","Sevilla"],["أتلتيك بلباو","Athletic Club"],["فالنسيا","Valencia"]]);set(".matches-disclaimer",["مواعيد وفرق تجريبية للعرض فقط — لم يتم ربط جدول الليغا الرسمي بعد.","Demo teams and kick-off times only — official LaLiga fixtures are not connected yet."]);if(matchTab===1)setMatchTab(1);
   renderFantasy();
-  set("nav button",[["الرئيسية","Home"],["المباريات","Matches"],["الفانتازي","Fantasy"],["الأخبار","News"],["حسابي","Account"]]);
+  // Preserve the bottom navigation icon-and-label markup.
   document.querySelectorAll(".pill[onclick]").forEach(btn=>{
     const active=btn.textContent.trim()===(ar?"العربية":"English");
     btn.style.opacity=active?"1":".58";
