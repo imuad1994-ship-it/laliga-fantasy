@@ -216,12 +216,33 @@ nav button.active:after{background:var(--arena-red)}
 .chip-action{width:100%;border:0;border-radius:40px;padding:18px 14px;background:#30aa58;color:#fff;font-size:17px;font-weight:600;min-height:58px}
 .chip-action.cancel{background:#ed0030}
 .chip-action:disabled{background:#eee9ef;color:#9b829e}
+
+/* Latest screen — LaLiga adaptation of the reference match-centre layout */
+.latest-match-strip{display:flex;gap:12px;overflow-x:auto;padding:10px 14px 14px;scrollbar-width:none;background:#fff;margin:0 0 12px}
+.latest-match-strip::-webkit-scrollbar{display:none}
+.latest-match-bubble{flex:0 0 92px;min-height:104px;border:1px solid #eee7ef;border-radius:16px;background:#fff;color:#35103d;padding:10px 7px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.latest-match-bubble b{font-size:11px}.latest-match-bubble small{font-size:10px;color:#897b8d}
+.latest-match-bubble .bubble-crest{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f1edf3;color:#4c2355;font-size:9px;font-weight:900}
+.latest-live-banner{margin:0 12px 14px;padding:17px 18px;border-radius:17px;background:linear-gradient(110deg,#f36b55,#dc3f8c 60%,#6538a5);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.latest-live-banner b{display:block;font-size:17px}.latest-live-banner small{display:block;margin-top:5px;font-size:11px;opacity:.92}
+.latest-live-banner span{font-size:27px}
+#home .hero{margin:0 12px}
+#home .stats,#home>.heading,#home>.card,#home>.sample,#home>.quick{margin-left:12px;margin-right:12px}
 </style>
 </head>
 <body>
 <main>
 <header><div><div class="kicker">منصة كرة القدم الإسبانية</div><div class="brand">ARENA ⚽</div></div><div><span class="pill">ENGLISH</span> <div class="pill">موسم 2026 / 2027</div></div></header>
-<section class="page active" id="home">
+<section class="page active" id="home">\n<div class="latest-match-strip" aria-label="LaLiga match centre">
+<div class="latest-match-bubble"><span class="bubble-crest">RMA</span><b>ريال مدريد</b><small>المباريات</small></div>
+<div class="latest-match-bubble"><span class="bubble-crest">BAR</span><b>برشلونة</b><small>المباريات</small></div>
+<div class="latest-match-bubble"><span class="bubble-crest">ATM</span><b>أتلتيكو</b><small>المباريات</small></div>
+<div class="latest-match-bubble"><span class="bubble-crest">ATH</span><b>بلباو</b><small>المباريات</small></div>
+<div class="latest-match-bubble"><span class="bubble-crest">SEV</span><b>إشبيلية</b><small>المباريات</small></div>
+<div class="latest-match-bubble"><span class="bubble-crest">VAL</span><b>فالنسيا</b><small>المباريات</small></div>
+</div>
+<div class="latest-live-banner"><div><b>Matchday Live</b><small>مركز متابعة مباريات الليغا</small></div><span>⚽</span></div>
+
 <div class="hero"><div class="eyebrow">LaLiga Fantasy ARENA</div><h1 id="heroTitle"><span data-ar="مرحباً بك في" data-en="Welcome to">مرحباً بك في</span><br><em data-ar="الليغا" data-en="LaLiga">الليغا</em> <span data-ar="عالم" data-en="World">عالم</span></h1><p data-ar="كوّن فريقك، تابع المباريات، اجمع النقاط ونافس أصدقاءك في ساحة الفانتازي." data-en="Build your team, follow matches, earn points and compete with your friends in the fantasy arena.">كوّن فريقك، تابع المباريات، اجمع النقاط ونافس أصدقاءك في ساحة الفانتازي.</p><button class="cta" data-ar="👕 العب الفانتازي　←" data-en="👕 Play Fantasy　→" onclick="showPage('fantasy')">👕 العب الفانتازي　←</button><div class="note" data-ar="معاينة أولية • المعلومات والأرقام المعروضة تجريبية" data-en="Early preview • displayed information and figures are illustrative">معاينة أولية • المعلومات والأرقام المعروضة تجريبية</div></div>
 <div class="stats"><div class="stat"><b>20</b><span>نادياً في الدوري</span></div><div class="stat"><b>38</b><span>جولة في الموسم</span></div><div class="stat"><b>90′</b><span>كل لحظة تهم</span></div></div>
 <div class="heading"><h2>مركز المباريات</h2><button onclick="showPage('matches')">كل المباريات ←</button></div>
